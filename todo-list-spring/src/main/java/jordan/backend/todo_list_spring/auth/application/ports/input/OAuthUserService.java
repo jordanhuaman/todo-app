@@ -27,14 +27,15 @@ public class OAuthUserService {
     }
 
     private Mono<User> registerNewUser(String provider, String providerId, String email, String name) {
+        String defaultRole = "USER";
 
-        User user = new User();
-        user.setId(UUID.randomUUID());
-        user.setProvider(provider);
-        user.setProviderId(providerId);
-        user.setEmail(email);
-        user.setName(name);
-
-        return authRepositoryPort.createUser(user.getId(), user.getEmail(), user.getProvider(), user.getProviderId(), user.getName());
+        return authRepositoryPort.createUser(
+                UUID.randomUUID(),
+                email,
+                provider,
+                providerId,
+                name,
+                defaultRole
+        );
     }
 }

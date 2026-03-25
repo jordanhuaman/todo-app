@@ -9,7 +9,7 @@ import java.util.UUID;
 
 @Getter
 @Setter
-@Table("user")
+@Table("app_user")
 public class User {
     @Id
     private UUID id;
@@ -18,4 +18,5 @@ public class User {
     private String provider;
     private String providerId;
     private String name;
+    private String role;
 }

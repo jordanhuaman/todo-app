@@ -1,7 +1,8 @@
-CREATE TABLE user{
+CREATE TABLE app_user(
     id UUID PRIMARY KEY,
     email VARCHAR(255) NOT NULL,
     provider VARCHAR(255) NOT NULL,
     provider_id VARCHAR(255) NOT NULL,
-    name VARCHAR(255) NOT NULL
-}
+    name VARCHAR(255) NOT NULL,
+    role VARCHAR(50) NOT NULL DEFAULT 'USER'
+);

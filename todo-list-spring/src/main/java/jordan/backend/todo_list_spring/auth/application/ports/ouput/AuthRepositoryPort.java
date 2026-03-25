@@ -7,6 +7,6 @@ import java.util.UUID;
 
 public interface AuthRepositoryPort {
     Mono<User> findByEmail(String email);
-    Mono<User> createUser(UUID id, String email, String provider, String providerId, String name);
+    Mono<User> createUser(UUID id, String email, String provider, String providerId, String name, String role);
     Mono<User> findByProviderAndProviderId(String provider, String providerId);
 }

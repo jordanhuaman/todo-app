@@ -22,8 +22,8 @@ public class AuthRepositoryAdapter implements AuthRepositoryPort {
     }
 
     @Override
-    public Mono<User> createUser(UUID id, String email, String provider, String providerId, String name) {
-        return userRepository.createUser(id, email, provider, providerId, name);
+    public Mono<User> createUser(UUID id, String email, String provider, String providerId, String name, String role) {
+        return userRepository.createUser(id, email, provider, providerId, name, role);
     }
 
     @Override

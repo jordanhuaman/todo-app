@@ -3,15 +3,23 @@ package jordan.backend.todo_list_spring.todo.domain.entity;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.List;
+import java.util.UUID;
+
 @Getter
 @Setter
 public class Todo {
 
     private Long id;
+    private UUID ownerId;
     private String title;
     private Boolean completed;
+    private State state;
+    private List<Todo_Assignments> assignments;
 
-    public Todo() {}
+
+    public Todo() {
+    }
 
     public Todo(Long id, String title, Boolean completed) {
         this.id = id;
@@ -19,10 +27,15 @@ public class Todo {
         this.completed = completed;
     }
 
-    public static Todo fromPrimitives(String title){
-        Todo todo = new Todo();
-        todo.setTitle(title);
-        todo.setCompleted(true);
-        return todo;
+    public Todo createTodo(Todo instance, String title) {
+        this.setTitle(title);
+        this.setCompleted(instance.getCompleted());
+        this.setState(State.BACKLOG);
+        this.setAssignments(List.of());
+        return this;
+    }
+
+    public static Todo getInstance() {
+        return new Todo();
     }
 }

@@ -16,7 +16,8 @@ public class CreateTodo implements CreateTodoUseCase {
 
     @Override
     public Mono<String> createTodo(String title) {
-        Todo todo = Todo.fromPrimitives(title);
+        Todo todo = Todo.getInstance();
+        todo.createTodo(todo, title);
         return repositoryPort.save(todo)
                 .map(saved -> saved.getId().toString());
     }

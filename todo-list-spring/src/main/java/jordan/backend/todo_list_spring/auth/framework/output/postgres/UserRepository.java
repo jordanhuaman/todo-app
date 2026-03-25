@@ -9,12 +9,12 @@ import java.util.UUID;
 
 public interface UserRepository extends ReactiveCrudRepository<User, UUID> {
 
-    @Query("SELECT * FROM user WHERE email = :email")
+    @Query("SELECT * FROM app_user WHERE email = :email")
     Mono<User> findByEmail(String email);
 
-    @Query("INSERT INTO user (id, email, provider, provider_id, name) VALUES (:id, :email, :provider, :provider_id, :name)")
-    Mono<User> createUser(UUID id, String email, String provider, String providerId, String name);
+    @Query("INSERT INTO app_user (id, email, provider, provider_id, name, role) VALUES (:id, :email, :provider, :provider_id, :name, :role)")
+    Mono<User> createUser(UUID id, String email, String provider, String providerId, String name, String role);
 
-    @Query("SELECT * FROM user WHERE provider = :provider AND provider_id = :provider_id")
+    @Query("SELECT * FROM app_user WHERE provider = :provider AND provider_id = :provider_id")
     Mono<User> findByProviderAndProviderId(String provider, String providerId);
 }
