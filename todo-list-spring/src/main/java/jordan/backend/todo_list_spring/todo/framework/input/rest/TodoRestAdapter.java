@@ -32,7 +32,7 @@ public class TodoRestAdapter {
     @GetMapping("/health")
     public Mono<String> healthcheck() {return Mono.just("Hello");}
     @PostMapping("")
-    public Mono<String> createTodo(@RequestBody CreateTodoRequest todo){return createTodoUseCase.createTodo(todo.title());}
+    public Mono<String> createTodo(@RequestBody CreateTodoRequest todo){return createTodoUseCase.createTodo(todo.title(), todo.ownerId());}
     @GetMapping("")
     public Flux<Todo> getAllTodo() {
         return this.findAllTodoUseCase.findAll();

@@ -27,12 +27,12 @@ public class Todo {
         this.completed = completed;
     }
 
-    public Todo createTodo(Todo instance, String title) {
+    public void createTodo(Todo instance, String title, String ownerId) {
         this.setTitle(title);
+        this.setOwnerId(UUID.fromString(ownerId));
         this.setCompleted(instance.getCompleted());
         this.setState(State.BACKLOG);
-        this.setAssignments(List.of());
-        return this;
+        this.setAssignments(List.<Todo_Assignments>of());
     }
 
     public static Todo getInstance() {
