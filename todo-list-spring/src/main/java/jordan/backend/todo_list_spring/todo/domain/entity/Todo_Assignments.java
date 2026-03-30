@@ -28,6 +28,25 @@ public final class Todo_Assignments {
         return assignment;
     }
 
+    public static Todo_Assignments of(String rawUseId, String rawTodoId, Todo todo){
+        Todo_Assignments entity = new Todo_Assignments();
+        OwnerId ownerId = OwnerId.of(rawUseId);
+        TodoId todoId = TodoId.of(rawTodoId);
+        AssignmentRole role = AssignmentRole.OWNER;
+
+
+        entity.setUserId(ownerId);
+        entity.setTodoId(todoId);
+        entity.setRole(role);
+        entity.setCreatedAt(Instant.now());
+        entity.setUpdatedAt(Instant.now());
+        entity.setTodo(todo);
+
+
+        return entity;
+    }
+
+
     public Long getId() {
         return id;
     }

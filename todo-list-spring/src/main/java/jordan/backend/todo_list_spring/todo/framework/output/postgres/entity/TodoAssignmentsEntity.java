@@ -31,19 +31,15 @@ public class TodoAssignmentsEntity {
     }
 
     public Todo_Assignments toDomain() {
-        Todo_Assignments assignment = new Todo_Assignments();
-        assignment.setId(this.id);
-        assignment.setUserId(this.userId);
-        assignment.setCreatedAt(this.createdAt);
-        assignment.setUpdatedAt(this.updatedAt);
+        Todo_Assignments assignment = Todo_Assignments.of(this.userId.toString(), this.todoId.toString(),null);
         return assignment;
     }
 
     public static TodoAssignmentsEntity fromDomain(Todo_Assignments assignment) {
         return new TodoAssignmentsEntity(
             assignment.getId(),
-            assignment.getUserId(),
-            assignment.getTodo() != null ? assignment.getTodo().getId() : null,
+            UUID.fromString(assignment.getUserId().getValue()),
+            assignment.getTodo() != null ? Long.valueOf(assignment.getTodo().getId().getValue()) : null,
             assignment.getCreatedAt(),
             assignment.getUpdatedAt()
         );

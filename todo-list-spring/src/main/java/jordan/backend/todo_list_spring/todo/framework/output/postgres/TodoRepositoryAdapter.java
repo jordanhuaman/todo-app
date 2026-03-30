@@ -13,15 +13,15 @@ import reactor.core.publisher.Mono;
 @Slf4j
 public class TodoRepositoryAdapter implements TodoRepositoryPort {
 
-    private final TodoRepository todoRepository;
+    private final TodoRepositorySpringData todoRepositorySpringData;
 
-    public TodoRepositoryAdapter(TodoRepository repository){
-        this.todoRepository = repository;
+    public TodoRepositoryAdapter(TodoRepositorySpringData todoRepositorySpringData){
+        this.todoRepositorySpringData = todoRepositorySpringData;
     }
 
     @Override
     public Flux<Todo> findAll() {
-        return todoRepository.findAll()
+        return todoRepositorySpringData.findAll()
                 .doOnNext(entity -> log.debug("Found entity: {}", entity))
                 .map(TodoEntity::toDomain);
     }
@@ -30,7 +30,7 @@ public class TodoRepositoryAdapter implements TodoRepositoryPort {
     public Mono<Todo> findById(TodoId id) {
         log.debug("Finding todo by id: {}", id);
         Long numericId = Long.parseLong(id.getValue().substring(0, 8), 16);
-        return todoRepository.findById(numericId)
+        return todoRepositorySpringData.findById(numericId)
                 .doOnNext(entity -> log.debug("Found entity: {}", entity))
                 .map(TodoEntity::toDomain);
     }
@@ -40,7 +40,7 @@ public class TodoRepositoryAdapter implements TodoRepositoryPort {
         log.info("Saving todo: {}", todo);
         TodoEntity entity = TodoEntity.fromDomain(todo);
         log.debug("Entity created: {}", entity);
-        return todoRepository.save(entity)
+        return todoRepositorySpringData.save(entity)
                 .doOnSuccess(saved -> log.info("Entity saved successfully: {}", saved))
                 .doOnError(error -> log.error("Error saving entity: {}", error.getMessage(), error))
                 .map(TodoEntity::toDomain);
@@ -49,12 +49,12 @@ public class TodoRepositoryAdapter implements TodoRepositoryPort {
     @Override
     public Mono<Void> deleteById(TodoId id) {
         Long numericId = Long.parseLong(id.getValue().substring(0, 8), 16);
-        return todoRepository.deleteById(numericId);
+        return todoRepositorySpringData.deleteById(numericId);
     }
 
     @Override
     public Mono<Void> update(TodoId id, String title) {
         Long numericId = Long.parseLong(id.getValue().substring(0, 8), 16);
-        return todoRepository.updateTodo(numericId, title);
+        return todoRepositorySpringData.updateTodo(numericId, title);
     }
 }

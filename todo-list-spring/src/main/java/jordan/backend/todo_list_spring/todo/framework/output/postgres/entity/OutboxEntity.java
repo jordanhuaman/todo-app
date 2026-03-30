@@ -1,6 +1,7 @@
 package jordan.backend.todo_list_spring.todo.framework.output.postgres.entity;
 
 import lombok.Getter;
+import lombok.Setter;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.relational.core.mapping.Column;
 import org.springframework.data.relational.core.mapping.Table;
@@ -9,6 +10,7 @@ import java.time.Instant;
 import java.util.UUID;
 
 @Getter
+@Setter
 @Table("outbox")
 public class OutboxEntity {
 

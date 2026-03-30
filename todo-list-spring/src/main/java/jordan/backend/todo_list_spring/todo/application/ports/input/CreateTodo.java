@@ -10,6 +10,7 @@ import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Mono;
+import reactor.core.scheduler.Schedulers;
 
 import java.util.UUID;
 
@@ -25,7 +26,7 @@ public class CreateTodo {
     public Mono<String> execute(CreateTodoCommand command) {
         log.info("Creating todo with title: {}, ownerId: {}", command.title(), command.ownerId());
 
-        return Mono.fromRunnable(() -> {
+        return Mono.fromCallable(() -> {
             OwnerId ownerId = OwnerId.of(command.ownerId());
             Title title = Title.of(command.title());
             Priority priority = command.priority() != null 
@@ -41,6 +42,7 @@ public class CreateTodo {
             eventPublisher.publishAll(todo.pullDomainEvents());
 
             log.info("Todo created successfully with id: {}", todo.getId().getValue());
-        }).then(Mono.just(command.requestId() != null ? command.requestId() : UUID.randomUUID().toString()));
+            return command.requestId() != null ? command.requestId() : UUID.randomUUID().toString();
+        }).subscribeOn(Schedulers.boundedElastic());
     }
 }

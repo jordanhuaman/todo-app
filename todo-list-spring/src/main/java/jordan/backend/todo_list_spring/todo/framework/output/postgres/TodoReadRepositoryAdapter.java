@@ -6,6 +6,7 @@ import jordan.backend.todo_list_spring.todo.application.ports.output.TodoReadRep
 import jordan.backend.todo_list_spring.todo.domain.dto.out.AssigneeDto;
 import jordan.backend.todo_list_spring.todo.domain.dto.out.TodoDetailDto;
 import jordan.backend.todo_list_spring.todo.domain.dto.out.TodoSummaryDto;
+import jordan.backend.todo_list_spring.todo.framework.output.postgres.entity.TodoReadModel;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Repository;

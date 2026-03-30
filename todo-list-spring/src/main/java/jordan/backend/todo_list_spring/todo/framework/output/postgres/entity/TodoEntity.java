@@ -8,6 +8,7 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.relational.core.mapping.Column;
 import org.springframework.data.relational.core.mapping.Table;
 
+import java.time.LocalDate;
 import java.util.UUID;
 
 @Getter
@@ -21,15 +22,20 @@ public class TodoEntity {
     private String title;
     private Boolean completed;
     private State state;
+    @Column("due_date")
+    private LocalDate dueDate;
+    private String priority;
 
     public TodoEntity() {
     }
 
-    public TodoEntity(String title, Boolean completed, UUID ownerId, State state) {
+    public TodoEntity(String title, Boolean completed, UUID ownerId, State state, LocalDate dueDate, String priority) {
         this.title = title;
         this.completed = completed;
         this.ownerId = ownerId;
         this.state = state;
+        this.dueDate = dueDate;
+        this.priority = priority;
     }
 
     public Todo toDomain() {
@@ -42,7 +48,9 @@ public class TodoEntity {
             todo.getTitle() != null ? todo.getTitle().getValue() : null,
             false,
             todo.getOwnerId() != null ? UUID.fromString(todo.getOwnerId().getValue()) : null,
-            todo.getState() != null ? todo.getState() : State.BACKLOG
+            todo.getState() != null ? todo.getState() : State.BACKLOG,
+            todo.getDueDate() != null ? todo.getDueDate().getValue() : null,
+            todo.getPriority() != null ? todo.getPriority().name() : "MEDIUM"
         );
     }
 }

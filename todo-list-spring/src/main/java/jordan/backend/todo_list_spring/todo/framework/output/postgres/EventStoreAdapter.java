@@ -78,8 +78,8 @@ public class EventStoreAdapter implements EventStore {
             }
         }
 
-        eventRepository.saveAll(eventEntities).block();
-        outboxRepository.saveAll(outboxEntities).block();
+        eventRepository.saveAll(eventEntities);
+        outboxRepository.saveAll(outboxEntities);
         log.info("Saved {} events and outbox entries for aggregate {}", events.size(), aggregateId);
     }
 
@@ -108,6 +108,16 @@ public class EventStoreAdapter implements EventStore {
         }
 
         return Todo.reconstitute(events);
+    }
+    @Override
+    public Mono<Todo> load(TodoId id) {
+        UUID aggregateId = UUID.fromString(id.getValue());
+
+        return eventRepository.findByAggregateIdOrderByVersionAsc(aggregateId)
+                .map(this::deserializeEvent)
+                .collectList()
+                .filter(events -> !events.isEmpty())
+                .map(Todo::reconstitute);
     }
 
     private Map<String, Object> getPayload(DomainEvent event) {
