@@ -2,6 +2,7 @@ package jordan.backend.todo_list_spring.todo.framework.output.postgres;
 
 import jordan.backend.todo_list_spring.todo.application.ports.output.TodoRepositoryPort;
 import jordan.backend.todo_list_spring.todo.domain.entity.Todo;
+import jordan.backend.todo_list_spring.todo.domain.vo.TodoId;
 import jordan.backend.todo_list_spring.todo.framework.output.postgres.entity.TodoEntity;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Repository;
@@ -26,9 +27,10 @@ public class TodoRepositoryAdapter implements TodoRepositoryPort {
     }
 
     @Override
-    public Mono<Todo> findById(Long id) {
+    public Mono<Todo> findById(TodoId id) {
         log.debug("Finding todo by id: {}", id);
-        return todoRepository.findById(id)
+        Long numericId = Long.parseLong(id.getValue().substring(0, 8), 16);
+        return todoRepository.findById(numericId)
                 .doOnNext(entity -> log.debug("Found entity: {}", entity))
                 .map(TodoEntity::toDomain);
     }
@@ -45,12 +47,14 @@ public class TodoRepositoryAdapter implements TodoRepositoryPort {
     }
 
     @Override
-    public Mono<Void> deleteById(Long id) {
-        return todoRepository.deleteById(id);
+    public Mono<Void> deleteById(TodoId id) {
+        Long numericId = Long.parseLong(id.getValue().substring(0, 8), 16);
+        return todoRepository.deleteById(numericId);
     }
 
     @Override
-    public Mono<Void> update(Long id, String title) {
-        return todoRepository.updateTodo(id, title);
+    public Mono<Void> update(TodoId id, String title) {
+        Long numericId = Long.parseLong(id.getValue().substring(0, 8), 16);
+        return todoRepository.updateTodo(numericId, title);
     }
 }

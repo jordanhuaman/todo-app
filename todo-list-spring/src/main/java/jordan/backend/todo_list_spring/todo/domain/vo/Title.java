@@ -1,20 +1,43 @@
 package jordan.backend.todo_list_spring.todo.domain.vo;
 
-import lombok.Getter;
-import lombok.Setter;
+public final class Title {
+    private static final int MAX_LENGTH = 255;
 
-@Getter
-@Setter
-public class Title {
-    private String title;
+    private final String value;
 
-    public static Title fromPrimitives(String title){
-        if (title==null){
-            throw new NullPointerException("Title is required");
+    private Title(String value) {
+        if (value == null || value.trim().isEmpty()) {
+            throw new IllegalArgumentException("Title cannot be empty.");
         }
-        Title title1 = new Title();
-        title1.setTitle(title);
+        if (value.trim().length() > MAX_LENGTH) {
+            throw new IllegalArgumentException("Title cannot exceed " + MAX_LENGTH + " characters.");
+        }
+        this.value = value.trim();
+    }
 
-        return title1;
+    public static Title of(String raw) {
+        return new Title(raw);
+    }
+
+    public String getValue() {
+        return value;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Title title = (Title) o;
+        return value.equals(title.value);
+    }
+
+    @Override
+    public int hashCode() {
+        return value.hashCode();
+    }
+
+    @Override
+    public String toString() {
+        return value;
     }
 }
